@@ -17,7 +17,7 @@
     "build": "npm run build:wasm && esbuild src/index.ts --bundle --platform=browser --target=es2022 --format=cjs --loader:.wasm=binary --outfile=dist/bundle.cjs && node scripts/update-manifest.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
-    "check": "tsc --noEmit && npm run test && npm run build",
+    "check": "npm run build && tsc --noEmit && npm run test",
     "pack:dry-run": "npm pack --dry-run",
     "sbom": "npm sbom --sbom-format cyclonedx --omit dev > dist/sbom.cdx.json",
     "integrity": "node scripts/write-integrity.mjs"
