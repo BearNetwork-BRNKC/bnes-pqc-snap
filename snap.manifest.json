@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "BearNetworkChain mainnet ML-DSA-87 quantum transaction signer.",
   "proposedName": "BearNetwork PQC",
   "repository": {
@@ -7,11 +7,12 @@
     "url": "https://github.com/BearNetwork-BRNKC/bnes-pqc-snap.git"
   },
   "source": {
-    "shasum": "d9b074009ff03d17bfac21b1ef936f5e5a2ff9f3c07da2b71a24b8314b305025",
+    "shasum": "2bB0AJ/wPRe/rCGx75NvXlov+fPAfaK3GiS4MUswUCU=",
     "location": {
       "npm": {
         "packageName": "@bearnetwork/bnes-pqc-snap",
-        "filePath": "dist/bundle.cjs"
+        "filePath": "dist/bundle.cjs",
+        "registry": "https://registry.npmjs.org/"
       }
     }
   },
@@ -20,5 +21,6 @@
     "snap_manageState": {},
     "snap_dialog": {},
     "endowment:webassembly": {}
-  }
+  },
+  "manifestVersion": "0.1"
 }
