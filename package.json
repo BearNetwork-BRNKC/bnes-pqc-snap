@@ -1,0 +1,49 @@
+{
+  "name": "@bearnetwork/bnes-pqc-snap",
+  "version": "0.1.0",
+  "description": "BearNetworkChain ML-DSA-87 quantum transaction Snap",
+  "license": "Apache-2.0",
+  "private": false,
+  "type": "module",
+  "main": "dist/bundle.cjs",
+  "files": [
+    "dist/",
+    "snap.manifest.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build:wasm": "node scripts/build-wasm.mjs",
+    "build": "npm run build:wasm && esbuild src/index.ts --bundle --platform=browser --target=es2022 --format=cjs --loader:.wasm=binary --outfile=dist/bundle.cjs && node scripts/update-manifest.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "tsc --noEmit && npm run test && npm run build",
+    "pack:dry-run": "npm pack --dry-run",
+    "sbom": "npm sbom --sbom-format cyclonedx --omit dev > dist/sbom.cdx.json",
+    "integrity": "node scripts/write-integrity.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BearNetwork-BRNKC/bnes-pqc-snap.git"
+  },
+  "bugs": {
+    "url": "https://github.com/BearNetwork-BRNKC/bnes-pqc-snap/issues"
+  },
+  "homepage": "https://github.com/BearNetwork-BRNKC/bnes-pqc-snap#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@metamask/snaps-sdk": "^12.0.0",
+    "@noble/hashes": "^2.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.0.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
